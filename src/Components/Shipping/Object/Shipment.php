@@ -114,7 +114,7 @@ class Shipment
             'state' => $order->native('shipping_state'),
             'country' => $order->native('shipping_country'),
             'postal_code' => $order->native('shipping_postcode'),
-            'phone' => $order->native('billing_phone'), // no such a field in the shipping!?
+            'phone' => $order->native('shipping_phone') ?: $order->native('billing_phone'),
         ];
 
         $instanceOptionValue = $this->getShippingInstanceValue($order);

@@ -29,6 +29,12 @@ class Bootstrap
         // Load the plugin
         \tests_add_filter('muplugins_loaded', array($this, 'loadPlugin'));
 
+        // WooCommerce queries its custom tables during init.
+        \tests_add_filter('setup_theme', array('WC_Install', 'create_tables'));
+        \tests_add_filter('pre_http_request', function () {
+            return new \WP_Error('tests_block_external_http', 'External HTTP is disabled in PHPUnit.');
+        });
+
         // Start up the WP testing environment.
         include_once $this->wpTestsDir.'/includes/bootstrap.php';
     }

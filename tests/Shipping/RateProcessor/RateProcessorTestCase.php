@@ -7,9 +7,11 @@ use FS\Components\Shipping\Object\Courier;
 
 class RateProcessorTestCase extends \FS\Test\Helper\FlagshipShippingUnitTestCase
 {
-    public function setUp()
+    protected $flagshipQuoteRates;
+
+    public function set_up()
     {
-        parent::setUp();
+        parent::set_up();
 
         $this->flagshipQuoteRates = require __DIR__.'/../../Fixture/FlagshipQuoteRates.php';
     }

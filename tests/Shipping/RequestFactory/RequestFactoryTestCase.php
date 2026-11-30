@@ -8,11 +8,13 @@ use FS\Components\Shipping\Factory\ShippingFactory;
 
 class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
 {
+    protected $package;
+    protected $shipping;
     protected $testShipmentId = 1517028;
 
-    public function setUp()
+    public function set_up()
     {
-        parent::setUp();
+        parent::set_up();
 
         $this->package = require __DIR__.'/../../Fixture/Package.php';
         $this->shipping = $this->getApplicationContext()
@@ -80,7 +82,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
 
         $reflected = new \ReflectionClass('\\FS\\Components\\Shipping\\Request\\FormattedRequestInterface');
 
-        $this->assertTrue(true, $reflected->isInstance($request));
+        $this->assertInstanceOf($reflected->getName(), $request);
         $this->assertSame(array(
             'from' => array(
                 'country' => 'CA',
@@ -120,6 +122,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
             ),
             'options' => array(
                 'address_correction' => true,
+                'add_pickup_charge' => true,
             ),
         ), $request->getRequest());
     }
@@ -139,7 +142,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
 
         $reflected = new \ReflectionClass('\\FS\\Components\\Shipping\\Request\\FormattedRequestInterface');
 
-        $this->assertTrue(true, $reflected->isInstance($request));
+        $this->assertInstanceOf($reflected->getName(), $request);
         $this->assertSame(array(
             'from' => array(
                 'country' => 'CA',
@@ -157,11 +160,12 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
                 'name' => 'WooCompany',
                 'attn' => 'Jeroen Sormani',
                 'address' => 'WooAddress',
+                'suite' => '',
                 'city' => 'WooCity',
                 'state' => 'NY',
                 'country' => 'US',
                 'postal_code' => '123456',
-                'phone' => '',
+                'phone' => '555-32123',
                 'is_commercial' => false,
             ),
             'packages' => array(
@@ -186,17 +190,19 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
             ),
             'options' => array(
                 'address_correction' => true,
+                'add_pickup_charge' => true,
             ),
             'sold_to' => array(
                 'sold_to_address' => array(
                     'name' => 'WooCompany',
                     'attn' => 'Jeroen Sormani',
                     'address' => 'WooAddress',
+                    'suite' => '',
                     'city' => 'WooCity',
                     'state' => 'NY',
                     'country' => 'US',
                     'postal_code' => '123456',
-                    'phone' => '',
+                    'phone' => '555-32123',
                     'is_commercial' => false,
                 ),
                 'duties_payer' => 'C',
@@ -208,12 +214,13 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
                 'inquiry_phone' => '18663208383',
             ),
             'declared_items' => array(
-                'currency' => 'GBP',
+                'currency' => 'USD',
                 'ci_items' => array(
                     0 => array(
                         'product_name' => 'Dummy Product',
                         'description' => '',
                         'country_of_origin' => 'CA',
+                        'HS_code' => '',
                         'quantity' => 4,
                         'unit_price' => '10',
                         'unit_weight' => 0.0,
@@ -239,7 +246,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
 
         $reflected = new \ReflectionClass('\\FS\\Components\\Shipping\\Request\\FormattedRequestInterface');
 
-        $this->assertTrue(true, $reflected->isInstance($request));
+        $this->assertInstanceOf($reflected->getName(), $request);
         $this->assertSame(array(
             'shipments' => array($this->testShipmentId),
             'date' => '2016-09-28',
@@ -264,7 +271,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
 
         $reflected = new \ReflectionClass('\\FS\\Components\\Shipping\\Request\\FormattedRequestInterface');
 
-        $this->assertTrue(true, $reflected->isInstance($request));
+        $this->assertInstanceOf($reflected->getName(), $request);
         $this->assertSame(array(
             'from' => array(
                 'country' => 'CA',
@@ -282,11 +289,12 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
                 'name' => 'WooCompany',
                 'attn' => 'Jeroen Sormani',
                 'address' => 'WooAddress',
+                'suite' => '',
                 'city' => 'WooCity',
                 'state' => 'NY',
                 'country' => 'US',
                 'postal_code' => '123456',
-                'phone' => '',
+                'phone' => '555-32123',
                 'is_commercial' => false,
             ),
             'packages' => array(
@@ -307,6 +315,7 @@ class RequestFactoryTestCase extends FlagshipShippingUnitTestCase
             ),
             'options' => array(
                 'address_correction' => true,
+                'add_pickup_charge' => true,
             ),
         ), $request->getRequest());
     }

@@ -13,17 +13,13 @@
 	    <ini name="error_reporting" value="32767" />
 	</php>
 	<testsuites>
-		<testsuite>
+		<testsuite name="FlagShip Shipping">
 			<directory suffix=".php">./tests/Shipping</directory>
 		</testsuite>
 	</testsuites>
-	<filter>
-    <whitelist>
-      <directory>./</directory>
-      <exclude>
-        <directory>./tests/</directory>
-        <directory>./vendor/</directory>
-      </exclude>
-    </whitelist>
-  </filter>
+	<coverage>
+      <include>
+        <directory suffix=".php">./src</directory>
+      </include>
+    </coverage>
 </phpunit>

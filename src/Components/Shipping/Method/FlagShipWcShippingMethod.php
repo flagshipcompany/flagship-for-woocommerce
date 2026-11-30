@@ -161,9 +161,6 @@ class FlagShipWcShippingMethod extends \WC_Shipping_Method
      */
     public function calculate_shipping($package = array())
     {
-        if (!\FS\Components\Shipping\ShippingCalculationContext::allowsQuotes()) {
-            return;
-        }
         // use instance method's options
         $options = $this->ctx
             ->option()
@@ -624,5 +621,4 @@ class FlagShipWcShippingMethod extends \WC_Shipping_Method
 
         return $disableCourierOptions;
     }
-
 }

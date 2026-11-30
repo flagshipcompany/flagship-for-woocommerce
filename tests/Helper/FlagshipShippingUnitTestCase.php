@@ -18,11 +18,12 @@ class FlagshipShippingUnitTestCase extends \WP_UnitTestCase
     /**
      * Setup the test.
      */
-    public function setUp()
+    public function set_up()
     {
-        parent::setUp();
+        parent::set_up();
 
-        $settings = include __DIR__.'/../Fixture/FlagshipApplicationSettings.php';
+        $options = include __DIR__.'/../Fixture/FlagshipShippingPluginSettings.php';
+        update_option('woocommerce_flagship_shipping_method_settings', $options);
 
         $this->ctx = App::initialize(
             new Container(),
@@ -33,19 +34,9 @@ class FlagshipShippingUnitTestCase extends \WP_UnitTestCase
     /**
      * Tear down the test.
      */
-    public function tearDown()
+    public function tear_down()
     {
-        parent::tearDown();
-    }
-
-    /**
-     * load plugin fixture data into DB.
-     */
-    public static function setUpBeforeClass()
-    {
-        $options = include __DIR__.'/../Fixture/FlagshipShippingPluginSettings.php';
-
-        update_option('woocommerce_flagship_shipping_method_settings', $options);
+        parent::tear_down();
     }
 
     public function getApplicationContext()

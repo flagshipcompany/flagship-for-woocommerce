@@ -11,9 +11,9 @@ class RequestBuilderTestCase extends FlagshipShippingUnitTestCase
     protected $package;
     protected $shipping;
 
-    public function setUp()
+    public function set_up()
     {
-        parent::setUp();
+        parent::set_up();
 
         $this->package = require __DIR__.'/../../Fixture/Package.php';
         $this->shipping = $this->getApplicationContext()
@@ -115,11 +115,12 @@ class RequestBuilderTestCase extends FlagshipShippingUnitTestCase
             'name' => 'WooCompany',
             'attn' => 'Jeroen Sormani',
             'address' => 'WooAddress',
+            'suite' => '',
             'city' => 'WooCity',
             'state' => 'NY',
             'country' => 'US',
             'postal_code' => '123456',
-            'phone' => '',
+            'phone' => '555-32123',
             'is_commercial' => false,
         ), $builder->build(array(
             'shipping' => $this->shipping,
