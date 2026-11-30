@@ -8,8 +8,8 @@
  * Author: FlagShip Courier Solutions
  * Author URI: https://www.flagshipcompany.com
  * Requires at least: 4.6
- * Tested up to: 6.8.3
- * WC tested up to: 10.3.5
+ * Tested up to: 7.1.5
+ * WC tested up to: 11.2.2
  *
  * Text Domain: flagship-for-woocommerce
  * Domain Path: /languages/
