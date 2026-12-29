@@ -42,6 +42,17 @@ class ShippingMethodSetup extends AbstractComponent implements ApplicationListen
 
             return $context->publishEvent($event);
         });
+
+        // Recalculate every minute while the last quote was partial
+        \add_filter('woocommerce_cart_shipping_packages', function ($packages) {
+            if (\WC()->session && \WC()->session->get('flagship_partial_rates')) {
+                foreach ($packages as &$package) {
+                    $package['flagship_retry'] = floor(time() / MINUTE_IN_SECONDS);
+                }
+            }
+
+            return $packages;
+        });
     }
 
     public function getNativeHookType()

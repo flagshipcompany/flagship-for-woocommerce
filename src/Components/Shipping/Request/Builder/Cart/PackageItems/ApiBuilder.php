@@ -25,20 +25,33 @@ class ApiBuilder extends FallbackBuilder implements BuilderInterface
         $factory = $context
             ->_('\\FS\\Components\\Shipping\\Request\\Factory\\ShoppingOrderPacking');
 
-        $response = $command->pack(
-            $client,
-            $factory->setPayload(array(
-                'options' => $options,
-                'productItems' => $productItems,
-            ))->getRequest()
-        );
+        $packRequest = $factory->setPayload(array(
+            'options' => $options,
+            'productItems' => $productItems,
+        ))->getRequest();
 
-        // when failed, we need to use fallback
-        if (!$response->isSuccessful()) {
-            return parent::makePackageItems($productItems, $payload);
+        $cacheKey = 'flagship_pack_'.md5(\wp_json_encode(array(
+            $packRequest->getRequest(),
+            $context->option('token'),
+        )));
+
+        $body = \get_transient($cacheKey);
+
+        if (false === $body) {
+            $response = $command->pack($client, $packRequest);
+
+            // when failed, use fallback and don't cache
+            if (!$response->isSuccessful()) {
+                return parent::makePackageItems($productItems, $payload);
+            }
+
+            $body = $response->getContent();
+
+            if (!empty($body['packages'])) {
+                \set_transient($cacheKey, $body, HOUR_IN_SECONDS);
+            }
         }
 
-        $body = $response->getContent();
         $items = array();
 
         foreach ($body['packages'] as $package) {
