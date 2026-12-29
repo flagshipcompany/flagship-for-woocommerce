@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 return [
-    'version' => '3.0.38',
+    'version' => '3.0.39',
     'autoload' => [
         'psr-4' => [
             'FS\\' => 'src/',
